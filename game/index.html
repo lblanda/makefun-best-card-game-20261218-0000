@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember &amp; Tide — Duels of the Four Currents</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="fx" aria-hidden="true"></div>
+
+<section id="title-screen" class="screen">
+  <div class="title-currents"><span class="tc ember">▲</span><span class="tc tide">●</span><span class="tc gale">◆</span><span class="tc root">■</span></div>
+  <h1>EMBER <span class="amp">&amp;</span> TIDE</h1>
+  <p class="subtitle">Duels of the Four Currents — a card battler against the Keeper</p>
+  <div class="title-cards" id="title-cards"></div>
+  <div class="how">
+    <div><b>🃏 Play</b><span>Click a card (or keys 1–7), then its target. ◆ energy refills each turn.</span></div>
+    <div><b>✦ Resonance</b><span>Two cards of one Current in a turn: +2 damage and draw a card.</span></div>
+    <div><b>▲●◆■ Counters</b><span>Ember burns Root, Root stills Gale, Gale scatters Tide, Tide douses Ember (+2).</span></div>
+    <div><b>👁 Read the Keeper</b><span>Its intent is shown every turn — hold a 🛡 Guard, save removal, or race it.</span></div>
+  </div>
+  <button id="start-btn" class="big-btn">▶ &nbsp;Begin the duel</button>
+  <p class="keys">Mouse or keyboard · Space = end turn · Esc = cancel · First to ♥0 loses</p>
+</section>
+
+<section id="table-screen" class="screen hidden">
+  <header id="topbar">
+    <div id="turn-banner">Your turn</div>
+    <div id="score"></div>
+    <button id="end-turn" class="end-btn">End turn ⏭ <small>(Space)</small></button>
+  </header>
+  <div id="foe-row" class="duelist-row"></div>
+  <div id="foe-board" class="board foe-board"></div>
+  <div class="table-line"><span>▲ EMBER</span><span>● TIDE</span><span>◆ GALE</span><span>■ ROOT</span></div>
+  <div id="your-board" class="board your-board"></div>
+  <div id="you-row" class="duelist-row"></div>
+  <div id="hand" aria-label="Your hand"></div>
+  <aside id="log" aria-live="polite"></aside>
+</section>
+
+<section id="end-screen" class="screen hidden">
+  <div class="end-currents">▲ ● ◆ ■</div>
+  <h1 id="end-title">🏆 VICTORY!</h1>
+  <p id="end-sub"></p>
+  <div id="end-stats"></div>
+  <button id="again-btn" class="big-btn">▶ Play again</button>
+  <button id="title-btn" class="ghost-btn">Back to title</button>
+</section>
+
+<script type="module">
+  import { CARD_POOL } from './src/cards.js';
+  import { cardHTML } from './src/render.js';
+  const picks = ['Pyre Knight', 'Reef Guardian', 'Storm Herald', 'Moss Brute'];
+  document.getElementById('title-cards').innerHTML =
+    picks.map((n) => cardHTML(CARD_POOL.find((c) => c.name === n), { cls: 'title-card' })).join('');
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
